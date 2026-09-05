@@ -11,12 +11,34 @@
   (let ((obj (schema-protocol:parse class instance)))
     (and obj (schema-protocol:schema-class-p (class-of obj)))))
 
+(defun %native-emit-p (format)
+  "Formats whose emit tree is what parse-schema wants (not the JSON peer payload)."
+  (member format '(:xsd :arrow)))
+
+(defun arrow-wire-sources (case)
+  "Sources `parse-schema` `:format :arrow` accepts for CASE.
+   :schema native emit, :fields peer JSON, :ipc stream, :parquet field-5,
+   :parquet-tree SchemaElement fallback (no ARROW:schema key)."
+  (let* ((schema (catalog-case-schema case))
+         (doc (emit-document schema :arrow))
+         (obj (schema-protocol:parse schema (catalog-case-instance case)))
+         (table (schema-protocol-arrow:table-from-objects schema (list obj))))
+    (list :schema doc
+          :fields (document-payload doc :arrow)
+          :ipc (arrow-protocol:encode-ipc table :format :stream)
+          :parquet (arrow-protocol:encode table :format :parquet
+                                         :compression :uncompressed)
+          :parquet-tree (arrow-protocol:encode table :format :parquet
+                                              :compression :uncompressed
+                                              :store-schema nil))))
+
 (defun lisp-roundtrip (case format)
   "Emit CASE for FORMAT, optionally parse-schema + parse instance."
   (let* ((doc (emit-document (catalog-case-schema case) format))
          (payload (document-payload doc format))
+         (source (if (%native-emit-p format) doc payload))
          (parsed (when (member format (catalog-case-parse-formats case))
-                   (parse-back (if (eq format :xsd) doc payload)
+                   (parse-back source
                                format
                                :name (intern (format nil "LISP-~A-~A"
                                                      (string-upcase (catalog-case-id case))
@@ -45,7 +67,7 @@
                 (setf (gethash "format" ht) (string-downcase (symbol-name format))
                       (gethash "action" ht) action
                       (gethash "schema" ht) payload)
-                (when (and (member format (catalog-case-instance-formats case))
+                (when (and (member format (catalog-case-peer-instance-formats case))
                            (catalog-case-instance case))
                   (setf (gethash "instance" ht) (jsonable (catalog-case-instance case))))
                 ht))
@@ -81,7 +103,7 @@
          (parsed (when (and schema (member format (catalog-case-parse-formats case)))
                    (parse-back schema format :name name)))
          (ok-instance (and parsed
-                           (member format (catalog-case-instance-formats case))
+                           (member format (catalog-case-peer-instance-formats case))
                            (instance-parses-p parsed (catalog-case-instance case)))))
     (list :id (catalog-case-id case)
           :format format

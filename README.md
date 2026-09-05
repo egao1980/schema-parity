@@ -7,12 +7,13 @@ Lisp owns the harness and the `defschema` corpus. Foreign peers accept (and opti
 ```
 defschema
   → emit-schema :format :json  → jsonschema / Ajv          → parse-schema
-  → emit-schema :format :xsd   → xmlschema                 → parse-schema
-  → emit-schema :format :avro  → fastavro / avsc           → parse-schema
-  → emit-schema :format :arrow → pyarrow / apache-arrow    (accept only)
+    → emit-schema :format :xsd   → xmlschema                 → parse-schema
+    → emit-schema :format :avro  → fastavro / avsc           → parse-schema
+    → emit-schema :format :arrow → pyarrow / apache-arrow    → parse-schema
+         field JSON / IPC / Parquet (field-5 ARROW:schema)
 ```
 
-A pass is: foreign impl accepts the document; when the format can parse, Lisp `parse-schema` of the peer re-emit still `parse`s the catalog instance.
+A pass is: foreign impl accepts the document; when the format can parse, Lisp `parse-schema` of the peer re-emit still `parse`s the catalog instance. Arrow instance checks stay on the Lisp compiled class (column layout only).
 
 ## Run
 

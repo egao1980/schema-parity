@@ -17,9 +17,14 @@
            #:catalog-case-instance
            #:catalog-case-formats
            #:catalog-case-instance-formats
+           #:catalog-case-peer-instance-formats
            #:catalog-case-parse-formats
+           #:catalog-find
            #:emit-document
            #:document-payload
+           #:arrow-wire-sources
+           #:parse-back
+           #:instance-parses-p
            #:lisp-roundtrip
            #:peer-roundtrip
            #:foreign-roundtrip

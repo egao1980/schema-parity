@@ -85,19 +85,11 @@ def handle_avro(schema: Json, instance: Json | None) -> Json:
 def handle_arrow(schema: Json, instance: Json | None) -> Json:
     import pyarrow as pa
 
-    if instance is not None:
-        raise ValueError("arrow instance validation is not supported")
+    del instance  # column layout only — instance validate stays on the Lisp parse-schema
     if not isinstance(schema, list):
         raise TypeError("arrow schema must be an array of fields")
-    built = pa.schema([_arrow_field(f) for f in schema])
-    return [
-        {
-            "name": field.name,
-            "type": str(field.type),
-            "nullable": field.nullable,
-        }
-        for field in built
-    ]
+    pa.schema([_arrow_field(f) for f in schema])
+    return schema
 
 
 HANDLERS = {

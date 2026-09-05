@@ -68,19 +68,12 @@ function handleAvro(schema, instance) {
   return typeof spec === "string" ? JSON.parse(spec) : spec;
 }
 
-function handleArrow(schema, instance) {
-  if (instance !== undefined) {
-    throw new Error("arrow instance validation is not supported");
-  }
+function handleArrow(schema, _instance) {
   if (!Array.isArray(schema)) {
     throw new TypeError("arrow schema must be an array of fields");
   }
-  const built = new Schema(schema.map(arrowField));
-  return built.fields.map((field) => ({
-    name: field.name,
-    type: String(field.type),
-    nullable: field.nullable,
-  }));
+  new Schema(schema.map(arrowField));
+  return schema;
 }
 
 const HANDLERS = {

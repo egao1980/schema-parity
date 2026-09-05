@@ -42,7 +42,7 @@
     (:lisp t)))
 
 (defun format-supported-p (kind format)
-  "JS has no XSD validator. Arrow is accept-only on every peer."
+  "JS has no XSD validator. Arrow peers accept field JSON; Lisp parses the re-emit.")
   (ecase kind
     (:lisp (member format '(:json :xsd :avro :arrow)))
     (:python (member format '(:json :xsd :avro :arrow)))

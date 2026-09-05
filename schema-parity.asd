@@ -1,5 +1,5 @@
 (defsystem "schema-parity"
-  :version "0.1.0"
+  :version "0.1.1"
   :description "Interop canary: schema-protocol emit/parse vs Python/JS schema implementations"
   :author "egao1980"
   :license "MIT"
@@ -34,6 +34,7 @@
   :components ((:file "package")
                (:file "catalog")
                (:file "lisp-roundtrip")
+               (:file "arrow-wire")
                (:file "foreign-roundtrip"))
   :perform (test-op (o c)
              (unless (symbol-call :rove :run c)

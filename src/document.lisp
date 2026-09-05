@@ -67,4 +67,4 @@
               document
               (error 'schema-parity-error
                      :message (format nil "XSD emit is not a string: ~S" (type-of document)))))
-      (:arrow (arrow-schema-json document))))
+    (:arrow (arrow-schema-json document))))

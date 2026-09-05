@@ -36,8 +36,10 @@
   schema
   instance
   (formats '(:json :xsd :avro :arrow))
-  (instance-formats '(:json :avro))
-  (parse-formats '(:json :xsd :avro)))
+  (instance-formats '(:json :avro :arrow))
+  ;; Peers that speak Avro JSON need a wrapped union; Lisp stays flat.
+  (peer-instance-formats '(:json :avro :arrow))
+  (parse-formats '(:json :xsd :avro :arrow)))
 
 (defun %ht (&rest plist)
   (let ((ht (make-hash-table :test #'equal)))
@@ -45,8 +47,13 @@
           do (setf (gethash k ht) v))
     ht))
 
+(defun catalog-find (id)
+  (or (find id (catalog) :key #'catalog-case-id :test #'string=)
+      (error 'schema-parity-error
+             :message (format nil "unknown catalog case ~S" id))))
+
 (defun catalog ()
-  "Closed corpus of Avro/XSD-safe names (no hyphens, no `%`)."
+  "Closed corpus of Avro/XSD-safe names (no hyphens, no `%`).")
   (list
    (make-catalog-case
     :id "person"
@@ -67,7 +74,9 @@
     :id "shape"
     :schema 'shape
     :instance (%ht "kind" "circ" "r" 1.5)
-    :instance-formats '(:json)
-    ;; Avro emit is a union of records — parse-schema has no wrapper class.
-    :parse-formats '(:json :xsd)
+    :instance-formats '(:json :avro :arrow)
+    ;; avsc wants {"circ":{…}}; fastavro canonical form drops field defaults
+    ;; so Lisp cannot recover eql tags from the peer re-emit.
+    :peer-instance-formats '(:json :arrow)
+    :parse-formats '(:json :xsd :avro :arrow)
     :formats '(:json :xsd :avro :arrow))))
