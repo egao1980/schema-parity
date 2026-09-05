@@ -25,6 +25,9 @@
      (mapcar #'jsonable value))
     (t value)))
 
+(defun %arrow-type-args (spec)
+  (if (consp spec) (rest spec) nil))
+
 (defun arrow-type-json (spec)
   (let ((head (arrow-protocol:type-head spec)))
     (case head
@@ -32,13 +35,13 @@
        (let ((ht (make-hash-table :test #'equal)))
          (setf (gethash "kind" ht) "struct"
                (gethash "fields" ht)
-               (map 'vector #'arrow-field-json (arrow-protocol:type-args spec)))
+               (map 'vector #'arrow-field-json (%arrow-type-args spec)))
          ht))
       (:list
        (let ((ht (make-hash-table :test #'equal)))
          (setf (gethash "kind" ht) "list"
                (gethash "item" ht)
-               (arrow-type-json (first (arrow-protocol:type-args spec))))
+               (arrow-type-json (first (%arrow-type-args spec))))
          ht))
       (t (string-downcase (symbol-name head))))))
 
@@ -64,7 +67,4 @@
               document
               (error 'schema-parity-error
                      :message (format nil "XSD emit is not a string: ~S" (type-of document)))))
-    (:arrow (arrow-schema-json document))))
-
-(defun parse-formats-p (format)
-  (member format '(:json :xsd :avro)))
+      (:arrow (arrow-schema-json document))))

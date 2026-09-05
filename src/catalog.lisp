@@ -68,4 +68,6 @@
     :schema 'shape
     :instance (%ht "kind" "circ" "r" 1.5)
     :instance-formats '(:json)
+    ;; Avro emit is a union of records — parse-schema has no wrapper class.
+    :parse-formats '(:json :xsd)
     :formats '(:json :xsd :avro :arrow))))

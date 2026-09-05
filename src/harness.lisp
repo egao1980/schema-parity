@@ -4,9 +4,6 @@
   (unless json-protocol:*json-backend*
     (json-backend-jzon:use-jzon-backend)))
 
-(defun %slot (object name)
-  (slot-value object (intern (string name) (symbol-package (class-name (class-of object))))))
-
 (defun parse-back (payload format &key name)
   (schema-protocol:parse-schema payload :format format :name name))
 
