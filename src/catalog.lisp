@@ -53,8 +53,8 @@
              :message (format nil "unknown catalog case ~S" id))))
 
 (defun catalog ()
-  "Closed corpus of Avro/XSD-safe names (no hyphens, no `%`).")
-  (list
+  "Closed corpus of Avro/XSD-safe names (no hyphens, no `%`)."
+  (list)
    (make-catalog-case
     :id "person"
     :schema 'person
