@@ -54,8 +54,8 @@
 
 (defun catalog ()
   "Closed corpus of Avro/XSD-safe names (no hyphens, no `%`)."
-  (list)
-   (make-catalog-case
+  (list
+   (make-catalog-case)
     :id "person"
     :schema 'person
     :instance (%ht "name" "Ada"
