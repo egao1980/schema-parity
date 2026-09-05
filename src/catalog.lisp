@@ -55,7 +55,7 @@
 (defun catalog ()
   "Closed corpus of Avro/XSD-safe names (no hyphens, no `%`)."
   (list
-   (make-catalog-case)
+   (make-catalog-case
     :id "person"
     :schema 'person
     :instance (%ht "name" "Ada"
@@ -75,7 +75,7 @@
     :schema 'shape
     :instance (%ht "kind" "circ" "r" 1.5)
     :instance-formats '(:json :avro :arrow)
-    ;; avsc wants {"circ":{…}}; fastavro canonical form drops field defaults
+    ;; avsc wants wrapped union JSON; fastavro canonical form drops defaults
     ;; so Lisp cannot recover eql tags from the peer re-emit.
     :peer-instance-formats '(:json :arrow)
     :parse-formats '(:json :xsd :avro :arrow)
