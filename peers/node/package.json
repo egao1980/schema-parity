@@ -1,0 +1,10 @@
+{
+  "name": "schema-parity-node-peers",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "apache-arrow": "^18.1.0",
+    "avsc": "^5.7.9"
+  }
+}
