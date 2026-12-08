@@ -1,5 +1,5 @@
 (defsystem "schema-parity"
-  :version "0.1.1"
+  :version "0.1.2"
   :description "Interop canary: schema-protocol emit/parse vs Python/JS schema implementations"
   :author "egao1980"
   :license "MIT"
@@ -13,6 +13,7 @@
                "xml-protocol"
                "arrow-protocol"
                "avro-protocol"
+               (:version "parity-harness" "0.1.0")
                "uiop"
                "rove")
   :properties (:cl-repo (:ci (:with ("dissect"))))

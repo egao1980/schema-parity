@@ -74,11 +74,7 @@
          (cmd (peer-command kind))
          (stdin (json-protocol:encode req)))
     (multiple-value-bind (out err status)
-        (uiop:run-program cmd
-                          :input (make-string-input-stream stdin)
-                          :output :string
-                          :error-output :string
-                          :ignore-error-status t)
+        (ph:run-peer cmd :input stdin)
       (let ((parsed (ignore-errors (json-protocol:decode out))))
         (unless (and (zerop status) (hash-table-p parsed) (%ht-get parsed "ok"))
           (error 'schema-parity-peer-error

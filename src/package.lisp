@@ -1,5 +1,6 @@
 (defpackage #:schema-parity
   (:use #:cl)
+  (:local-nicknames (#:ph #:parity-harness))
   (:export #:*peer-root*
            #:schema-parity-error
            #:schema-parity-peer-error
