@@ -1,18 +1,19 @@
 (defsystem "schema-parity"
-  :version "0.1.1"
+  :version "0.1.2"
   :description "Interop canary: schema-protocol emit/parse vs Python/JS schema implementations"
   :author "egao1980"
   :license "MIT"
   :depends-on ("schema-protocol"
                "schema-protocol-json"
                "schema-protocol-xsd"
-               "schema-protocol-avro"
+               (:version "schema-protocol-avro" "0.1.3")
                "schema-protocol-arrow"
                "json-protocol"
                "json-backend-jzon"
                "xml-protocol"
                "arrow-protocol"
                "avro-protocol"
+               (:version "parity-harness" "0.1.0")
                "uiop"
                "rove")
   :properties (:cl-repo (:ci (:with ("dissect"))))
