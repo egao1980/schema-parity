@@ -6,7 +6,7 @@
   :depends-on ("schema-protocol"
                "schema-protocol-json"
                "schema-protocol-xsd"
-               "schema-protocol-avro"
+               (:version "schema-protocol-avro" "0.1.3")
                "schema-protocol-arrow"
                "json-protocol"
                "json-backend-jzon"
