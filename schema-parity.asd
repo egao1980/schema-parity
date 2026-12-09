@@ -1,7 +1,7 @@
 (defsystem "schema-parity"
   :version "0.1.2"
   :description "Interop canary: schema-protocol emit/parse vs Python/JS schema implementations"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("schema-protocol"
                "schema-protocol-json"
