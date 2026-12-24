@@ -15,7 +15,7 @@
                "avro-protocol"
                (:version "parity-harness" "0.1.0")
                "uiop"
-               "rove")
+               (:version "rove" "0.15.1"))
   :properties (:cl-repo (:ci (:with ("dissect"))))
   :serial t
   :pathname "src"
@@ -29,7 +29,8 @@
   :in-order-to ((test-op (test-op "schema-parity/tests"))))
 
 (defsystem "schema-parity/tests"
-  :depends-on ("schema-parity" "rove")
+  :depends-on ("schema-parity" (:version "rove" "0.15.1")
+               (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
